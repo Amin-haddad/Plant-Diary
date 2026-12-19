@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { usePlants } from '@/context/PlantsContext';
 
 export default function AddPlantScreen() {
@@ -32,7 +32,11 @@ export default function AddPlantScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={styles.container}
+    >
       <Text style={styles.label}>Name</Text>
       <TextInput
         style={styles.input}
@@ -62,12 +66,12 @@ export default function AddPlantScreen() {
       <Pressable style={styles.button} onPress={handleSave}>
         <Text style={styles.buttonText}>Save plant</Text>
       </Pressable>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, gap: 8 },
+  container: { padding: 16, gap: 8 },
   label: { fontSize: 16, fontWeight: '600', marginTop: 8 },
   input: { borderWidth: 1, borderColor: '#bbb', borderRadius: 8, padding: 12, fontSize: 16 },
   error: { color: '#c62828', marginTop: 8 },
