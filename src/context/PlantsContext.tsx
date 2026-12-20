@@ -1,10 +1,14 @@
-import { createContext, ReactNode, useContext, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { Plant } from '@/types';
+
+const STORAGE_KEY = 'plant-diary/plants';
 
 type NewPlant = Omit<Plant, 'id' | 'lastWatered'>;
 
 type PlantsContextValue = {
   plants: Plant[];
+  loaded: boolean;
   addPlant: (data: NewPlant) => void;
   removePlant: (id: string) => void;
 };
@@ -13,6 +17,26 @@ const PlantsContext = createContext<PlantsContextValue | null>(null);
 
 export function PlantsProvider({ children }: { children: ReactNode }) {
   const [plants, setPlants] = useState<Plant[]>([]);
+  const [loaded, setLoaded] = useState(false);
+
+  // 1. Load the saved plants once, when the app starts
+  useEffect(() => {
+    AsyncStorage.getItem(STORAGE_KEY)
+      .then((json) => {
+        if (json) {
+          setPlants(JSON.parse(json));
+        }
+      })
+      .finally(() => setLoaded(true));
+  }, []);
+
+  // 2. Save the list every time it changes (only after loading finished,
+  //    otherwise the empty starting list would overwrite the saved one)
+  useEffect(() => {
+    if (loaded) {
+      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(plants));
+    }
+  }, [plants, loaded]);
 
   function addPlant(data: NewPlant) {
     const newPlant: Plant = { id: Date.now().toString(), lastWatered: Date.now(), ...data };
@@ -25,7 +49,7 @@ export function PlantsProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <PlantsContext.Provider value={{ plants, addPlant, removePlant }}>
+    <PlantsContext.Provider value={{ plants, loaded, addPlant, removePlant }}>
       {children}
     </PlantsContext.Provider>
   );

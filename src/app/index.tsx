@@ -1,9 +1,18 @@
 import { Link } from 'expo-router';
-import { FlatList, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import { usePlants } from '@/context/PlantsContext';
 
 export default function MyPlantsScreen() {
-  const { plants } = usePlants();
+  const { plants, loaded } = usePlants();
+
+  if (!loaded) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator size="large" />
+        <Text>Loading your plants...</Text>
+      </View>
+    );
+  }
 
   return (
     <FlatList
@@ -28,6 +37,7 @@ export default function MyPlantsScreen() {
 }
 
 const styles = StyleSheet.create({
+  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
   list: { flexGrow: 1, padding: 16, gap: 16 },
   empty: { textAlign: 'center', marginTop: 48, color: '#666' },
   row: { fontSize: 18 },
