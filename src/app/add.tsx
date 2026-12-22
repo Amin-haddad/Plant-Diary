@@ -1,7 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { usePlants } from '@/context/PlantsContext';
 import { keepPhoto } from '@/utils/photos';
 
@@ -21,22 +21,10 @@ export default function AddPlantScreen() {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
     if (!permission.granted) {
       // The user refused: show a message, the app keeps working without a photo
-      setPhotoMessage('Camera access was refused. You can allow it in Settings, or choose a photo from the gallery.');
+      setPhotoMessage('Camera access was refused. You can allow it in Settings to add a photo.');
       return;
     }
     const result = await ImagePicker.launchCameraAsync({ allowsEditing: true, quality: 0.5 });
-    if (!result.canceled) {
-      setPhotoUri(result.assets[0].uri);
-    }
-  }
-
-  async function choosePhoto() {
-    setPhotoMessage('');
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'],
-      allowsEditing: true,
-      quality: 0.5,
-    });
     if (!result.canceled) {
       setPhotoUri(result.assets[0].uri);
     }
@@ -95,14 +83,9 @@ export default function AddPlantScreen() {
 
       <Text style={styles.label}>Photo</Text>
       {photoUri && <Image source={{ uri: photoUri }} style={styles.photo} />}
-      <View style={styles.row}>
-        <Pressable style={styles.secondary} onPress={takePhoto}>
-          <Text>📷 Take photo</Text>
-        </Pressable>
-        <Pressable style={styles.secondary} onPress={choosePhoto}>
-          <Text>🖼 Gallery</Text>
-        </Pressable>
-      </View>
+      <Pressable style={styles.secondary} onPress={takePhoto}>
+        <Text>📷 Take photo</Text>
+      </Pressable>
       {photoMessage !== '' && <Text style={styles.error}>{photoMessage}</Text>}
 
       {error !== '' && <Text style={styles.error}>{error}</Text>}
@@ -119,8 +102,7 @@ const styles = StyleSheet.create({
   label: { fontSize: 16, fontWeight: '600', marginTop: 8 },
   input: { borderWidth: 1, borderColor: '#bbb', borderRadius: 8, padding: 12, fontSize: 16 },
   photo: { width: '100%', height: 220, borderRadius: 12 },
-  row: { flexDirection: 'row', gap: 10 },
-  secondary: { flex: 1, alignItems: 'center', padding: 12, borderRadius: 8, borderWidth: 1, borderColor: '#bbb' },
+  secondary: { alignItems: 'center', padding: 12, borderRadius: 8, borderWidth: 1, borderColor: '#bbb' },
   error: { color: '#c62828', marginTop: 8 },
   button: { backgroundColor: '#2e7d32', padding: 14, borderRadius: 8, marginTop: 16 },
   buttonText: { color: 'white', textAlign: 'center', fontSize: 16, fontWeight: '600' },

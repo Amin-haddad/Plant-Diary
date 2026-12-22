@@ -36,7 +36,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Plant Diary uses your photos so you can add a picture of your plant.",
+          "photosPermission": false,
           "cameraPermission": "Plant Diary uses the camera so you can take a picture of your plant."
         }
       ]
