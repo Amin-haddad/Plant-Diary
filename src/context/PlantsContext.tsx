@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useContext, useEffect, useState } from 'react';
 import { Plant } from '@/types';
+import { deletePhoto } from '@/utils/photos';
 
 const STORAGE_KEY = 'plant-diary/plants';
 
@@ -45,6 +46,7 @@ export function PlantsProvider({ children }: { children: ReactNode }) {
   }
 
   function removePlant(id: string) {
+    deletePhoto(plants.find((plant) => plant.id === id)?.photoUri);
     setPlants((current) => current.filter((plant) => plant.id !== id));
   }
 
