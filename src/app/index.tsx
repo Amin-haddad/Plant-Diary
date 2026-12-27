@@ -2,6 +2,7 @@ import { Link, useRouter } from 'expo-router';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import PlantCard from '@/components/PlantCard';
 import { usePlants } from '@/context/PlantsContext';
+import { needsWater } from '@/utils/water';
 
 export default function MyPlantsScreen() {
   const router = useRouter();
@@ -16,9 +17,15 @@ export default function MyPlantsScreen() {
     );
   }
 
+  // Bonus: plants that need water come first.
+  // [...plants] makes a copy, because sort() would change the original array.
+  const sortedPlants = [...plants].sort(
+    (a, b) => Number(needsWater(b)) - Number(needsWater(a)),
+  );
+
   return (
     <FlatList
-      data={plants}
+      data={sortedPlants}
       keyExtractor={(plant) => plant.id}
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.list}
