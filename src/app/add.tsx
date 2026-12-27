@@ -63,6 +63,7 @@ export default function AddPlantScreen() {
         value={name}
         onChangeText={setName}
         placeholder="Monstera"
+        placeholderTextColor="#8a8a8a"
       />
 
       <Text style={styles.label}>Place</Text>
@@ -71,6 +72,7 @@ export default function AddPlantScreen() {
         value={place}
         onChangeText={setPlace}
         placeholder="Bedroom window"
+        placeholderTextColor="#8a8a8a"
       />
 
       <Text style={styles.label}>Water every (days)</Text>
