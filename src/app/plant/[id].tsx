@@ -1,12 +1,14 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { Alert, Image, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { usePlants } from '@/context/PlantsContext';
+import { useNow } from '@/hooks/useNow';
 import { needsWater } from '@/utils/water';
 
 export default function PlantScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const { plants, waterPlant, removePlant } = usePlants();
+  const now = useNow();
 
   const plant = plants.find((p) => p.id === id);
 
@@ -18,7 +20,7 @@ export default function PlantScreen() {
     );
   }
 
-  const thirsty = needsWater(plant);
+  const thirsty = needsWater(plant, now);
   const lastWateredText = new Date(plant.lastWatered).toLocaleDateString();
 
   async function handleShare() {

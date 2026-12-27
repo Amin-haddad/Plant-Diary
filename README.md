@@ -38,6 +38,8 @@ src/
     PlantCard.tsx      Card used in the list (typed props)
   context/
     PlantsContext.tsx  Shared data, actions and AsyncStorage
+  hooks/
+    useNow.ts          Current time, updated when a screen is shown again
   utils/
     photos.ts          Keeps a lasting copy of the camera photo
     water.ts           needsWater() calculation

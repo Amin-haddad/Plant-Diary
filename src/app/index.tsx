@@ -2,11 +2,13 @@ import { Link, useRouter } from 'expo-router';
 import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 import PlantCard from '@/components/PlantCard';
 import { usePlants } from '@/context/PlantsContext';
+import { useNow } from '@/hooks/useNow';
 import { needsWater } from '@/utils/water';
 
 export default function MyPlantsScreen() {
   const router = useRouter();
   const { plants, loaded } = usePlants();
+  const now = useNow();
 
   if (!loaded) {
     return (
@@ -20,7 +22,7 @@ export default function MyPlantsScreen() {
   // Bonus: plants that need water come first.
   // [...plants] makes a copy, because sort() would change the original array.
   const sortedPlants = [...plants].sort(
-    (a, b) => Number(needsWater(b)) - Number(needsWater(a)),
+    (a, b) => Number(needsWater(b, now)) - Number(needsWater(a, now)),
   );
 
   return (
@@ -31,7 +33,11 @@ export default function MyPlantsScreen() {
       contentContainerStyle={styles.list}
       ListEmptyComponent={<Text style={styles.empty}>No plants yet. Add your first one!</Text>}
       renderItem={({ item }) => (
-        <PlantCard plant={item} onPress={() => router.push(`/plant/${item.id}`)} />
+        <PlantCard
+          plant={item}
+          thirsty={needsWater(item, now)}
+          onPress={() => router.push(`/plant/${item.id}`)}
+        />
       )}
       ListFooterComponent={
         <Link href="/add" style={styles.link}>+ Add a plant</Link>

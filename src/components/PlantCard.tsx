@@ -1,15 +1,13 @@
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Plant } from '@/types';
-import { needsWater } from '@/utils/water';
 
 type PlantCardProps = {
   plant: Plant;
+  thirsty: boolean;
   onPress: () => void;
 };
 
-export default function PlantCard({ plant, onPress }: PlantCardProps) {
-  const thirsty = needsWater(plant);
-
+export default function PlantCard({ plant, thirsty, onPress }: PlantCardProps) {
   return (
     <Pressable style={styles.card} onPress={onPress}>
       {plant.photoUri ? (
