@@ -23,7 +23,7 @@ A plant needs water when `Date.now() - lastWatered > everyDays * 24 * 60 * 60 * 
 
 ## Video demonstration
 
-▶️ [Watch the demo (2-3 minutes)](VIDEO_LINK_HERE)
+▶️ [Watch the demo (2-3 minutes)](https://www.youtube.com/watch?v=6OJ5Tp-OpBU)
 
 ## Project structure
 
